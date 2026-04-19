@@ -1,13 +1,12 @@
+import http from 'k6/http';
+import { sleep } from 'k6';
 
-const URL = "https://m.avtoelon.uz/uz/a/show/7183747?advertPosition=1";
+export let options = {
+  vus: 50,        // 50 virtual users
+  duration: '30s' // run for 30 seconds
+};
 
-async function sendRequests() {
-  const requests = Array.from({ length: 20 }, () =>
-    fetch(URL).then(res => res.text())
-  );
-
-  const results = await Promise.all(requests);
-  console.log(results.length);
+export default function () {
+  http.get('https://m.avtoelon.uz/uz/a/show/7183747?advertPosition=1');
+  sleep(1);
 }
-
-sendRequests();
